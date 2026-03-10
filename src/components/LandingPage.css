@@ -1,0 +1,341 @@
+/* ── Layout ────────────────────────────────────────────────────────────────── */
+
+.landing {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px 24px 80px;
+}
+
+.landing-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(229, 9, 20, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ── Brand ─────────────────────────────────────────────────────────────────── */
+
+.landing-brand {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.landing-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.landing-title {
+  font-size: clamp(34px, 6vw, 58px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  margin: 0;
+}
+
+.landing-title-accent {
+  background: linear-gradient(90deg, #ff4d5a 0%, #ffa733 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-subtitle {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0;
+}
+
+/* ── How-it-works steps ────────────────────────────────────────────────────── */
+
+.landing-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.landing-step {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.landing-step:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.step-number {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #e50914;
+  font-weight: 700;
+}
+
+.step-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.step-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.step-body {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Drop zone ─────────────────────────────────────────────────────────────── */
+
+.landing-dropzone {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.025);
+  border: 2px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  outline: none;
+}
+
+.landing-dropzone:hover,
+.landing-dropzone:focus-visible {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(229, 9, 20, 0.45);
+}
+
+.landing-dropzone--dragging {
+  background: rgba(229, 9, 20, 0.07);
+  border-color: rgba(229, 9, 20, 0.7);
+  border-style: solid;
+}
+
+.dropzone-icon {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 4px;
+  transition: transform 0.2s ease;
+}
+
+.landing-dropzone--dragging .dropzone-icon {
+  transform: scale(1.15);
+}
+
+.dropzone-primary {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  text-align: center;
+}
+
+.dropzone-secondary {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0;
+}
+
+.dropzone-btn {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  margin-top: 4px;
+}
+
+.dropzone-btn:hover {
+  background: #f40612;
+  transform: translateY(-1px);
+}
+
+.dropzone-btn:active {
+  transform: translateY(0);
+}
+
+.dropzone-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.25);
+  margin: 0;
+  margin-top: 4px;
+}
+
+.dropzone-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.25);
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+/* ── Demo link ─────────────────────────────────────────────────────────────── */
+
+.landing-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-divider {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.1em;
+}
+
+.demo-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: color 0.15s ease;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+}
+
+.demo-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Export instructions ────────────────────────────────────────────────────── */
+
+.landing-instructions {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.landing-instructions summary {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.landing-instructions summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-instructions summary::before {
+  content: '▶';
+  font-size: 9px;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.landing-instructions[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.landing-instructions summary:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.landing-instructions ol {
+  padding: 0 20px 18px 36px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landing-instructions li {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.5;
+}
+
+.landing-instructions strong {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.landing-instructions a {
+  color: #e50914;
+  text-decoration: none;
+}
+
+.landing-instructions a:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .landing {
+    padding: 40px 16px 60px;
+  }
+
+  .landing-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-dropzone {
+    padding: 36px 20px;
+  }
+
+  .dropzone-primary {
+    font-size: 16px;
+  }
+}

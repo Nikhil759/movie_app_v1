@@ -1,0 +1,141 @@
+.csv-upload-bar {
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 9px 48px;
+  transition: background 0.2s ease;
+}
+
+.csv-upload-bar--active {
+  background: rgba(229, 9, 20, 0.05);
+  border-bottom-color: rgba(229, 9, 20, 0.18);
+}
+
+.csv-upload-inner {
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ── Demo state ───────────────────────────────────────────────────── */
+
+.csv-prompt-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  flex-wrap: wrap;
+}
+
+.csv-prompt-icon {
+  font-size: 15px;
+}
+
+.csv-prompt-sub {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Active state (user's file) ───────────────────────────────────── */
+
+.csv-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.csv-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e50914;
+  box-shadow: 0 0 6px rgba(229, 9, 20, 0.7);
+  flex-shrink: 0;
+}
+
+.csv-status-label {
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+
+.csv-filename {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+
+.csv-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.csv-btn {
+  padding: 5px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.csv-btn--upload {
+  background: #e50914;
+  color: #fff;
+  border-color: #e50914;
+}
+
+.csv-btn--upload:hover {
+  background: #f40612;
+}
+
+.csv-btn--switch {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.csv-btn--switch:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.csv-btn--clear {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  border-color: transparent;
+}
+
+.csv-btn--clear:hover {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .csv-upload-bar {
+    padding: 9px 20px;
+  }
+
+  .csv-prompt-sub {
+    display: none;
+  }
+
+  .csv-filename {
+    max-width: 140px;
+  }
+}
