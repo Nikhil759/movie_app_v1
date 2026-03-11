@@ -1,5 +1,3 @@
-/* ── Overlay ─────────────────────────────────────────────────────────────────── */
-
 .um-overlay {
   position: fixed;
   inset: 0;
@@ -18,28 +16,24 @@
   to   { opacity: 1; }
 }
 
-/* ── Box ─────────────────────────────────────────────────────────────────────── */
-
 .um-box {
   width: 100%;
   max-width: 440px;
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 36px 32px 28px;
   display: flex;
   flex-direction: column;
   gap: 24px;
   animation: um-slide-up 0.2s ease;
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 32px 64px var(--shadow);
 }
 
 @keyframes um-slide-up {
   from { transform: translateY(16px); opacity: 0; }
   to   { transform: translateY(0);    opacity: 1; }
 }
-
-/* ── Header ──────────────────────────────────────────────────────────────────── */
 
 .um-header {
   display: flex;
@@ -51,7 +45,7 @@
   font-size: 11px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: #e50914;
+  color: var(--accent);
   font-weight: 600;
   margin: 0;
 }
@@ -59,18 +53,16 @@
 .um-box h2 {
   font-size: 22px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   margin: 0;
 }
 
 .um-subtitle {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
 }
-
-/* ── Form ────────────────────────────────────────────────────────────────────── */
 
 .um-form {
   display: flex;
@@ -87,15 +79,15 @@
 .um-input-row {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.15s ease;
 }
 
 .um-input-row:focus-within {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: var(--border-strong);
 }
 
 .um-field.available .um-input-row { border-color: rgba(0, 200, 100, 0.5); }
@@ -105,7 +97,7 @@
 .um-prefix {
   padding: 0 0 0 14px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--text-faint);
   white-space: nowrap;
   user-select: none;
 }
@@ -117,12 +109,12 @@
   outline: none;
   padding: 12px 14px 12px 4px;
   font-size: 14px;
-  color: #fff;
+  color: var(--text);
   font-family: inherit;
 }
 
 .um-input-row input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--text-faint);
 }
 
 .um-status-label {
@@ -135,14 +127,12 @@
 .um-field.available .um-status-label { color: #00c864; }
 .um-field.taken     .um-status-label { color: #e50914; }
 .um-field.invalid   .um-status-label { color: rgba(255, 170, 0, 0.8); }
-.um-field.checking  .um-status-label { color: rgba(255, 255, 255, 0.4); }
-
-/* ── Buttons ─────────────────────────────────────────────────────────────────── */
+.um-field.checking  .um-status-label { color: var(--text-faint); }
 
 .um-save-btn {
   width: 100%;
   padding: 13px;
-  background: #e50914;
+  background: var(--accent);
   border: none;
   border-radius: 10px;
   color: #fff;
@@ -154,7 +144,7 @@
 }
 
 .um-save-btn:hover:not(:disabled) {
-  background: #f40612;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -170,28 +160,26 @@
 .um-skip-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.3);
+  color: var(--text-faint);
   font-size: 12px;
   cursor: pointer;
   padding: 4px 0;
   text-align: center;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 255, 255, 0.15);
+  text-decoration-color: var(--border-subtle);
   transition: color 0.15s ease;
   font-family: inherit;
 }
 
 .um-skip-btn:hover:not(:disabled) {
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--text-muted);
 }
 
 .um-skip-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
-/* ── Responsive ──────────────────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {
   .um-box {

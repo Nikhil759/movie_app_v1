@@ -1,32 +1,35 @@
-.actor-rankings .actor-characters {
-  color: #b3b3b3;
+/* Actor-specific overrides (inherits dr-* from DirectorRankings.css) */
+
+.ar-roles {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 360px;
 }
 
-.actor-loading {
+.ar-loading {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  color: #d0d0d0;
+  gap: 10px;
+  padding: 24px 0;
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
-.actor-loading .loading-spinner {
+.ar-spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid rgba(255, 255, 255, 0.2);
-  border-top-color: #e50914;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
-  animation: actor-spin 1s linear infinite;
+  animation: ar-spin 0.8s linear infinite;
 }
 
-@keyframes actor-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.actor-item .movie-thumbnail-tooltip .tooltip-rating:first-of-type {
-  font-weight: 600;
-  color: #fff;
+@keyframes ar-spin {
+  to { transform: rotate(360deg); }
 }

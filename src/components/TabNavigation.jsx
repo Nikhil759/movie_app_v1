@@ -2,26 +2,26 @@ import './TabNavigation.css'
 
 function TabNavigation({ activeTab, onTabChange }) {
   return (
-    <div className="tab-navigation">
+    <nav className="tab-navigation">
       <button
         className={`tab-button ${activeTab === 'movies' ? 'active' : ''}`}
         onClick={() => onTabChange('movies')}
       >
-        All Movies
+        Dashboard
       </button>
       <button
         className={`tab-button ${activeTab === 'directors' ? 'active' : ''}`}
         onClick={() => onTabChange('directors')}
       >
-        Directorwise Ratings
+        Directors
       </button>
       <button
         className={`tab-button ${activeTab === 'actors' ? 'active' : ''}`}
         onClick={() => onTabChange('actors')}
       >
-        Actorwise Ratings
+        Actors
       </button>
-    </div>
+    </nav>
   )
 }
 

@@ -1,6 +1,6 @@
 .app {
   min-height: 100vh;
-  background: linear-gradient(180deg, #141414 0%, #000 100%);
+  background: var(--bg);
 }
 
 .loading-container {
@@ -10,13 +10,14 @@
   justify-content: center;
   min-height: 100vh;
   gap: 20px;
+  color: var(--text-muted);
 }
 
 .loading-spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid rgba(255, 255, 255, 0.1);
-  border-top-color: #e50914;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -26,15 +27,15 @@
 }
 
 .main-content {
-  padding: 20px 60px;
+  padding: 20px 48px;
   max-width: 1920px;
   margin: 0 auto;
 }
 
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
   padding: 20px 0;
 }
 
@@ -42,7 +43,7 @@
   grid-column: 1 / -1;
   text-align: center;
   padding: 60px 20px;
-  color: #808080;
+  color: var(--text-muted);
 }
 
 .no-results h2 {
@@ -53,7 +54,7 @@
 .pagination-info {
   text-align: center;
   padding: 20px 0;
-  color: #808080;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -61,72 +62,26 @@
   display: inline-block;
 }
 
-/* ── Profile error pages ─────────────────────────────────────────────────────── */
-
-.profile-error-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
+@media (max-width: 1200px) {
+  .movies-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
-.profile-error-box {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  max-width: 400px;
-}
-
-.profile-error-eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: #e50914;
-  font-weight: 700;
-}
-
-.profile-error-box h1 {
-  font-size: clamp(24px, 5vw, 36px);
-  font-weight: 800;
-  color: #fff;
-}
-
-.profile-error-box p {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.6;
-}
-
-.profile-error-box strong {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.profile-error-link {
-  margin-top: 8px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.4);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 255, 255, 0.15);
-  transition: color 0.15s ease;
-}
-
-.profile-error-link:hover {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .main-content {
     padding: 20px;
   }
-  
+
   .movies-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
   }
 }
 
+@media (max-width: 600px) {
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}

@@ -8,11 +8,6 @@ function MovieCard({ movie }) {
   const [isLoadingPoster, setIsLoadingPoster] = useState(true)
   
   const rating = movie['Your Rating'] || 0
-  const imdbRating = movie['IMDb Rating'] || 0
-  const year = movie.Year || 'N/A'
-  const genres = movie.Genres ? movie.Genres.split(', ').slice(0, 2).join(', ') : ''
-  const type = movie['Title Type'] || 'Movie'
-  const runtime = movie['Runtime (mins)'] || 0
   const directors = movie.Directors || 'Unknown'
   
   // Get IMDb ID from Const or URL
@@ -36,32 +31,19 @@ function MovieCard({ movie }) {
       })
   }, [imdbId])
 
-  const getRatingColor = (rating) => {
-    if (rating >= 9) return '#00ff00'
-    if (rating >= 8) return '#66ff00'
-    if (rating >= 7) return '#ccff00'
-    if (rating >= 6) return '#ffcc00'
-    if (rating >= 5) return '#ff9900'
-    if (rating >= 4) return '#ff6600'
-    if (rating >= 3) return '#ff3300'
-    if (rating >= 2) return '#ff0000'
-    return '#cc0000'
+  const getBadgeColor = (r) => {
+    if (r >= 9) return '#22C55E'
+    if (r >= 7) return '#84CC16'
+    if (r >= 5) return '#F97316'
+    return '#EF4444'
   }
 
-  const getRatingLabel = (rating) => {
-    if (rating >= 9) return 'Excellent'
-    if (rating >= 8) return 'Great'
-    if (rating >= 7) return 'Good'
-    if (rating >= 6) return 'Decent'
-    if (rating >= 5) return 'Average'
-    if (rating >= 4) return 'Below Average'
-    if (rating >= 3) return 'Poor'
-    if (rating >= 2) return 'Very Poor'
-    return 'Terrible'
-  }
+  const formattedDate = movie['Date Rated']
+    ? new Date(movie['Date Rated']).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' })
+    : null
 
   return (
-    <div 
+    <div
       className="movie-card"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -73,18 +55,17 @@ function MovieCard({ movie }) {
           </div>
         )}
         {posterUrl && !isLoadingPoster ? (
-          <img 
+          <img
             src={posterUrl}
             alt={movie.Title}
             onError={(e) => {
-              // Fallback to placeholder if image fails
               e.target.style.display = 'none'
               e.target.nextElementSibling.style.display = 'flex'
             }}
           />
         ) : null}
-        <div 
-          className="poster-placeholder" 
+        <div
+          className="poster-placeholder"
           style={{ display: (posterUrl && !isLoadingPoster) ? 'none' : (isLoadingPoster ? 'none' : 'flex') }}
         >
           <div className="poster-initials">
@@ -92,82 +73,35 @@ function MovieCard({ movie }) {
           </div>
           <div className="poster-title">{movie.Title}</div>
         </div>
-        <div className="rating-badge" style={{ backgroundColor: getRatingColor(rating) }}>
+
+        <div className="rating-badge" style={{ '--badge-color': getBadgeColor(rating) }}>
           {rating}
         </div>
-      </div>
-      
-      <div className={`movie-info ${isHovered ? 'expanded' : ''}`}>
-        <h3 className="movie-title">{movie.Title}</h3>
-        <div className="movie-meta">
-          <span className="movie-year">{year}</span>
-          {runtime > 0 && <span className="movie-runtime">{runtime} min</span>}
-          <span className="movie-type">{type}</span>
-        </div>
-        
-        {isHovered && (
-          <div className="movie-details">
-            <div className="rating-info">
-              <div className="your-rating">
-                <span className="rating-label">Your Rating:</span>
-                <span className="rating-value" style={{ color: getRatingColor(rating) }}>
-                  {rating}/10 - {getRatingLabel(rating)}
-                </span>
-              </div>
-              <div className="imdb-rating">
-                <span className="rating-label">IMDb:</span>
-                <span className="rating-value">{imdbRating.toFixed(1)}/10</span>
-              </div>
-            </div>
-            
-            {genres && (
-              <div className="movie-genres">
-                {genres.split(', ').map((genre, idx) => (
-                  <span key={idx} className="genre-tag">{genre}</span>
-                ))}
-              </div>
-            )}
-            
+
+        <div className={`card-overlay ${isHovered ? 'visible' : ''}`}>
+          <div className="overlay-content">
             {directors && directors !== 'Unknown' && (
-              <div className="movie-directors">
-                <span className="directors-label">Director:</span>
-                <span className="directors-value">{directors.split(',')[0]}</span>
-              </div>
+              <p className="overlay-director">{directors.split(',')[0]}</p>
             )}
-            
-            {movie['Date Rated'] && (
-              <div className="date-rated">
-                Rated on: {new Date(movie['Date Rated']).toLocaleDateString()}
-              </div>
+            {formattedDate && (
+              <p className="overlay-date">Rated: {formattedDate}</p>
             )}
-            
-            {movie.URL && (
-              <a 
-                href={movie.URL} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="imdb-button"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <span className="imdb-icon">IMDb</span>
-                <span className="imdb-text">View on IMDb</span>
-              </a>
-            )}
+            <div className="overlay-actions">
+              <span className="overlay-imdb-badge">IMDb</span>
+              {movie.URL && (
+                <a
+                  href={movie.URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="overlay-imdb-btn"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  View on IMDb
+                </a>
+              )}
+            </div>
           </div>
-        )}
-        
-        {!isHovered && movie.URL && (
-          <a 
-            href={movie.URL} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="imdb-button imdb-button-mini"
-            onClick={(e) => e.stopPropagation()}
-            title="View on IMDb"
-          >
-            <span className="imdb-icon">IMDb</span>
-          </a>
-        )}
+        </div>
       </div>
     </div>
   )

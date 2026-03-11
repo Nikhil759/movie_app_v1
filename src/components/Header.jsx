@@ -1,33 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './Header.css'
 import { getCastForMovie, getCachedDirectorImage, getCachedPersonImage } from '../services/tmdb'
-
-const GoogleIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908C16.658 14.013 17.64 11.706 17.64 9.2z"/>
-    <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/>
-    <path fill="#FBBC05" d="M3.964 10.707A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z"/>
-    <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.961L3.964 7.293C4.672 5.163 6.656 3.58 9 3.58z"/>
-  </svg>
-)
-
-function Header({ stats, movies, user, authLoading, signInWithGoogle, signOut, ownerName, shareUrl }) {
-  const [showDistribution, setShowDistribution] = useState(false)
-  const [copied, setCopied] = useState(false)
-
-  const handleShare = () => {
-    if (!shareUrl) return
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2500)
-    })
-  }
+function Header({ stats, movies, csvName, onSwitchFile, onReturnHome, theme, toggleTheme }) {
+  const fileInputRef = useRef()
   const [topActor, setTopActor] = useState(null)
   const [actorImage, setActorImage] = useState(null)
   const [directorImage, setDirectorImage] = useState(null)
   const [fetchingCast, setFetchingCast] = useState(false)
   const totalMovies = stats.total || 0
-  const ratingOrder = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
   const maxCount = useMemo(() => {
     if (!stats.byRating) return 0
     const counts = Object.values(stats.byRating)
@@ -181,146 +161,142 @@ function Header({ stats, movies, user, authLoading, signInWithGoogle, signOut, o
 
   return (
     <header className="header">
-      {!authLoading && (
-        <div className="header-auth">
-          {shareUrl && (
-            <button
-              className={`share-btn ${copied ? 'share-btn--copied' : ''}`}
-              onClick={handleShare}
-              title="Copy profile link"
-            >
-              {copied ? '✓ Copied!' : 'Share profile'}
-            </button>
-          )}
-          {user ? (
-            <div className="auth-user">
-              {user.user_metadata?.avatar_url ? (
-                <img
-                  src={user.user_metadata.avatar_url}
-                  alt={user.user_metadata?.full_name || user.email}
-                  className="auth-avatar"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="auth-avatar auth-avatar--initials">
-                  {(user.user_metadata?.full_name || user.email || '?')[0].toUpperCase()}
+      <nav className="navbar">
+        <div className="navbar-left">
+          <span className="logo">CINELOG</span>
+          <span className="logo-dot"></span>
+        </div>
+        <div className="navbar-right">
+          {csvName && <span className="file-pill">{csvName}</span>}
+          <button
+            className="navbar-action switch-file-btn"
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M23 4v6h-6" /><path d="M1 20v-6h6" />
+              <path d="M3.51 9a9 9 0 0114.85-3.36L23 10" />
+              <path d="M20.49 15a9 9 0 01-14.85 3.36L1 14" />
+            </svg>
+            Switch File
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".csv"
+            style={{ display: 'none' }}
+            onChange={(e) => {
+              const file = e.target.files[0]
+              if (file && onSwitchFile) onSwitchFile(file)
+              e.target.value = ''
+            }}
+          />
+          <button
+            className="navbar-action return-home-btn"
+            type="button"
+            onClick={onReturnHome}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 12H5" /><path d="M12 19l-7-7 7-7" />
+            </svg>
+            Return to Home
+          </button>
+          <button className="navbar-icon-btn theme-toggle" type="button" aria-label="Toggle theme" onClick={toggleTheme}>
+            {theme === 'dark' ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </nav>
+      <div className="navbar-separator"></div>
+
+      <div className="header-stats">
+        <div className="hero-section">
+          <div className="hero-left">
+            <h1 className="hero-headline">MY FILM RATINGS</h1>
+            <p className="hero-subtitle">{totalMovies} titles logged</p>
+          </div>
+          <div className="hero-right">
+            <span className="hero-count">{totalMovies}</span>
+            <span className="hero-count-label">TITLES LOGGED</span>
+          </div>
+        </div>
+
+        <div className="stat-row">
+          <div className="stat-card-v2">
+            <p className="stat-card-label">TOTAL TITLES</p>
+            <p className="stat-card-number">{totalMovies}</p>
+            <p className="stat-card-sub">Every film you&apos;ve rated</p>
+          </div>
+
+          <div className="stat-card-v2">
+            <p className="stat-card-label">TOP DIRECTOR</p>
+            <div className="stat-person-row">
+              <div className="stat-person-left">
+                <div className="stat-person-avatar">
+                  {directorImage ? (
+                    <img src={directorImage} alt={topDirector?.name} />
+                  ) : (
+                    <span>{topDirector?.name?.split(' ').map(n => n[0]).join('').substring(0, 2) || 'DR'}</span>
+                  )}
                 </div>
-              )}
-              <span className="auth-name">
-                {user.user_metadata?.full_name || user.email}
-              </span>
-              <button className="auth-signout-btn" onClick={signOut}>
-                Sign out
-              </button>
-            </div>
-          ) : (
-            <button className="auth-signin-btn" onClick={signInWithGoogle}>
-              <GoogleIcon />
-              Sign in with Google
-            </button>
-          )}
-        </div>
-      )}
-
-      <div className="hero-card compact">
-        <div className="hero-text">
-          <p className="eyebrow">Cinematic logbook</p>
-          <h1>{ownerName ? `${ownerName}'s ratings` : 'My Movie Ratings'}</h1>
-          <p className="subtitle">
-            Curated highlights across {totalMovies} logged titles
-          </p>
-        </div>
-
-        <div className="stat-panel compact">
-          <div className="stat-card compact">
-            <p className="stat-title">Total titles</p>
-            <p className="stat-value">{totalMovies}</p>
-            <p className="stat-foot">Every film you&apos;ve rated</p>
-          </div>
-          <div className="person-card">
-            <div className="person-header">
-              <div className="person-avatar">
-                {directorImage ? (
-                  <img src={directorImage} alt={topDirector?.name} />
-                ) : (
-                  <span>{topDirector?.name?.split(' ').map(n => n[0]).join('').substring(0, 2) || 'DR'}</span>
-                )}
-              </div>
-              <div>
-                <p className="person-label">Top director</p>
-                <h4>{topDirector?.name || '—'}</h4>
-              </div>
-            </div>
-            <p className="person-score">
-              {topDirector ? `${topDirector.bayesianScore.toFixed(2)}/10 weighted` : 'No data yet'}
-            </p>
-            <p className="person-foot">
-              Based on {topDirector?.totalMovies || 0} films
-            </p>
-          </div>
-          <div className="person-card">
-            <div className="person-header">
-              <div className="person-avatar">
-                {actorImage ? (
-                  <img src={actorImage} alt={topActor?.name} />
-                ) : (
-                  <span>{topActor?.name?.split(' ').map(n => n[0]).join('').substring(0, 2) || 'AC'}</span>
-                )}
-              </div>
-              <div>
-                <p className="person-label">Top actor</p>
-                <h4>{topActor?.name || (fetchingCast ? 'Loading...' : '—')}</h4>
-              </div>
-            </div>
-            <p className="person-score">
-              {topActor
-                ? `${topActor.bayesianScore.toFixed(2)}/10 weighted`
-                : fetchingCast
-                  ? 'Scanning your cast list...'
-                  : 'No data yet'}
-            </p>
-            <p className="person-foot">
-              Based on {topActor?.totalMovies || 0} appearances
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="distribution-card compact">
-        <button
-          className="distribution-toggle"
-          onClick={() => setShowDistribution(prev => !prev)}
-          aria-expanded={showDistribution}
-        >
-          <span>Rating spectrum</span>
-          <span className={`chevron ${showDistribution ? 'open' : ''}`}></span>
-        </button>
-        <div className={`distribution-panel ${showDistribution ? 'open' : ''}`}>
-          <p className="distribution-note">
-            Bars are normalized against your most frequent score
-          </p>
-          <div className="distribution-bars">
-            {ratingOrder.map(rating => {
-              const count = stats.byRating?.[rating] || 0
-              const percentage = maxCount > 0 ? (count / maxCount) * 100 : 0
-              return (
-                <div key={rating} className="distribution-row">
-                  <div className="distribution-label">
-                    <span className="rating-pill">{rating}</span>
-                  </div>
-                  <div className="distribution-bar">
-                    <span
-                      className="distribution-fill"
-                      data-rating={rating}
-                      style={{ width: `${percentage}%` }}
-                    ></span>
-                  </div>
-                  <span className="distribution-count">{count}</span>
+                <div className="stat-person-info">
+                  <h4 className="stat-person-name">{topDirector?.name || '—'}</h4>
                 </div>
-              )
-            })}
+              </div>
+              <div className="stat-person-score-block">
+                <span className="stat-person-score-num">
+                  {topDirector ? topDirector.bayesianScore.toFixed(2) : '—'}
+                </span>
+                <span className="stat-person-score-unit">WEIGHTED /10</span>
+              </div>
+            </div>
+            <p className="stat-card-sub">{topDirector?.totalMovies || 0} films logged</p>
+          </div>
+
+          <div className="stat-card-v2">
+            <p className="stat-card-label">TOP ACTOR</p>
+            <div className="stat-person-row">
+              <div className="stat-person-left">
+                <div className="stat-person-avatar">
+                  {actorImage ? (
+                    <img src={actorImage} alt={topActor?.name} />
+                  ) : (
+                    <span>{topActor?.name?.split(' ').map(n => n[0]).join('').substring(0, 2) || 'AC'}</span>
+                  )}
+                </div>
+                <div className="stat-person-info">
+                  <h4 className="stat-person-name">
+                    {topActor?.name || (fetchingCast ? 'Loading...' : '—')}
+                  </h4>
+                </div>
+              </div>
+              <div className="stat-person-score-block">
+                <span className="stat-person-score-num">
+                  {topActor ? topActor.bayesianScore.toFixed(2) : (fetchingCast ? '...' : '—')}
+                </span>
+                <span className="stat-person-score-unit">WEIGHTED /10</span>
+              </div>
+            </div>
+            <p className="stat-card-sub">{topActor?.totalMovies || 0} films logged</p>
           </div>
         </div>
+
+        {/* Rating spectrum hidden for now */}
       </div>
     </header>
   )

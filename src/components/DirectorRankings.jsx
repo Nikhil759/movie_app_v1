@@ -188,50 +188,33 @@ function DirectorRankings({ movies }) {
     setCurrentPage(page)
   }
 
-  const getRatingColor = (rating) => {
-    if (rating >= 9) return '#00ff88'
-    if (rating >= 8) return '#66ff66'
-    if (rating >= 7) return '#ccff44'
-    if (rating >= 6) return '#ffcc00'
-    if (rating >= 5) return '#ff9900'
-    if (rating >= 4) return '#ff6600'
-    if (rating >= 3) return '#ff3300'
-    if (rating >= 2) return '#ff0000'
-    return '#cc0000'
+  const getBadgeColor = (r) => {
+    if (r >= 9) return '#22C55E'
+    if (r >= 7) return '#84CC16'
+    if (r >= 5) return '#F97316'
+    return '#EF4444'
   }
 
-  const getRankBadge = (rank) => {
-    if (rank === 1) return '🥇'
-    if (rank === 2) return '🥈'
-    if (rank === 3) return '🥉'
-    return `#${rank}`
+  const getMedal = (rank) => {
+    if (rank === 1) return <span className="rank-medal gold">&#x1F947;</span>
+    if (rank === 2) return <span className="rank-medal silver">&#x1F948;</span>
+    if (rank === 3) return <span className="rank-medal bronze">&#x1F949;</span>
+    return null
   }
 
   return (
     <div className="director-rankings">
-      <div className="rankings-header">
-        <div className="rankings-title-row">
-          <h2>Director Rankings</h2>
-          <div className="rankings-info">
-            <button className="info-button" aria-label="How the rankings work">
-              i
-            </button>
-            <div className="info-tooltip">
-              <p className="tooltip-heading">Ranking formula</p>
-              <p>
-                Uses Bayesian weighted score: score = (m·μ + n·r̄)/(m + n),
-                with μ = {globalAverageRating.toFixed(2)}, m = {bayesianM}, n = films rated for the director,
-                r̄ = your average rating for them. Hit rate (≥8/10) is shown for context.
-              </p>
-            </div>
-          </div>
-        </div>
-        <p className="rankings-subtitle">
-          Rankings use Bayesian weighted scores (μ {globalAverageRating.toFixed(2)}, m = {bayesianM}) for fairness across {movies.length} rated titles
+      <div className="dr-hero">
+        <h2 className="dr-hero-title">
+          <span>DIRECTOR</span>
+          <span>RANKINGS</span>
+        </h2>
+        <p className="dr-hero-sub">
+          BAYESIAN WEIGHTED SCORES — &#956; {globalAverageRating.toFixed(2)}, M = {bayesianM} — {movies.length} TITLES
         </p>
       </div>
-      
-      <div className="rankings-list">
+
+      <div className="dr-list">
         {directorStats.length === 0 ? (
           <div className="no-directors">
             <p>No director data available</p>
@@ -240,133 +223,114 @@ function DirectorRankings({ movies }) {
           currentDirectors.map((director, index) => {
             const avgRating = director.averageRating
             const weightedScore = director.bayesianScore
-            const color = getRatingColor(weightedScore)
             const overallRank = indexOfFirstDirector + index + 1
             const hitRatePercent = Math.round(director.hitRate * 100)
-            
             const directorImage = directorImages[director.name]
-            
+
             return (
-              <div key={director.name} className="director-item">
-                <div className="director-item-top">
-                  <div className="director-rank">
-                    <span className="rank-badge">{getRankBadge(overallRank)}</span>
-                  </div>
-                  
-                  <div className="director-image-container">
-                    {directorImage ? (
-                      <img 
-                        src={directorImage} 
-                        alt={director.name}
-                        className="director-image"
-                        onError={(e) => {
-                          e.target.style.display = 'none'
-                          e.target.nextElementSibling.style.display = 'flex'
-                        }}
-                      />
-                    ) : null}
-                    <div 
-                      className="director-image-placeholder"
-                      style={{ display: directorImage ? 'none' : 'flex' }}
-                    >
-                      <span className="director-initials">
-                        {director.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
-                      </span>
+              <div key={director.name} className="dr-card">
+                {overallRank > 3 && (
+                  <span className="dr-card-watermark">{overallRank}</span>
+                )}
+                <div className="dr-card-upper">
+                  <div className="dr-card-left">
+                    <div className="dr-avatar-wrap">
+                      {getMedal(overallRank)}
+                      <div className="dr-avatar">
+                        {directorImage ? (
+                          <img
+                            src={directorImage}
+                            alt={director.name}
+                            onError={(e) => {
+                              e.target.style.display = 'none'
+                              e.target.nextElementSibling.style.display = 'flex'
+                            }}
+                          />
+                        ) : null}
+                        <div
+                          className="dr-avatar-fallback"
+                          style={{ display: directorImage ? 'none' : 'flex' }}
+                        >
+                          {director.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="dr-info">
+                      <h3 className="dr-name"><span className="dr-rank">#{overallRank}</span> {director.name}</h3>
+                      <p className="dr-meta">
+                        {director.totalMovies} {director.totalMovies === 1 ? 'film' : 'films'} · Range: {Math.min(...director.ratings)}–{Math.max(...director.ratings)} · Hit Rate: {hitRatePercent}%
+                      </p>
+                      <div className="dr-pills">
+                        <span className="dr-pill">AVG {avgRating.toFixed(2)}</span>
+                        <span className="dr-pill">HITS {hitRatePercent}%</span>
+                      </div>
                     </div>
                   </div>
-                  
-                  <div className="director-info">
-                    <h3 className="director-name">{director.name}</h3>
-                    <div className="director-meta">
-                      <span className="director-movies">{director.totalMovies} {director.totalMovies === 1 ? 'movie' : 'movies'}</span>
-                      <span className="director-separator">•</span>
-                      <span className="director-rating-range">
-                        Range: {Math.min(...director.ratings)} - {Math.max(...director.ratings)}
-                      </span>
-                      <span className="director-separator">•</span>
-                      <span className="director-hit-rate">
-                        Hit Rate: {hitRatePercent}%
-                      </span>
+
+                  <div className="dr-card-right">
+                    <div className="dr-score-row">
+                      <span className="dr-score">{weightedScore.toFixed(2)}</span>
+                      <span className="dr-score-slash">/10</span>
                     </div>
-                  </div>
-                  
-                  <div className="director-rating">
-                    <div className="rating-value-large" style={{ color }}>
-                      {weightedScore.toFixed(2)}
-                    </div>
-                    <div className="rating-label-small">weighted /10</div>
-                    <div className="rating-bar-container">
-                      <div 
-                        className="rating-bar-fill" 
-                        style={{ 
-                          width: `${(weightedScore / 10) * 100}%`,
-                          backgroundColor: color
-                        }}
+                    <span className="dr-score-label">WEIGHTED</span>
+                    <div className="dr-progress-track">
+                      <div
+                        className="dr-progress-fill"
+                        style={{ width: `${(weightedScore / 10) * 100}%` }}
                       ></div>
-                    </div>
-                    <div className="rating-meta">
-                      <span className="rating-chip">Avg {avgRating.toFixed(2)}</span>
-                      <span className="rating-chip">Hits {hitRatePercent}%</span>
                     </div>
                   </div>
                 </div>
-                
-                <div className="director-movies-section">
-                  <div className="director-movies-grid">
-                    {director.movies.slice(0, 8).map((movie, movieIndex) => {
+
+                <div className="dr-card-lower">
+                  <div className="dr-poster-strip">
+                    {director.movies.map((movie, movieIndex) => {
                       const imdbId = movie.Const || (movie.URL ? movie.URL.split('/title/')[1]?.split('/')[0] : '')
                       const posterUrl = moviePosters[imdbId]
                       const movieRating = movie['Your Rating'] || 0
-                      const isHovered = hoveredMovie === `${director.name}-${movieIndex}`
-                      
+                      const isHov = hoveredMovie === `${director.name}-${movieIndex}`
+
                       return (
                         <div
                           key={movie.Const || movieIndex}
-                          className="director-movie-thumbnail"
+                          className="dr-poster-thumb"
                           onMouseEnter={() => setHoveredMovie(`${director.name}-${movieIndex}`)}
                           onMouseLeave={() => setHoveredMovie(null)}
                         >
                           {posterUrl ? (
-                            <img 
-                              src={posterUrl} 
+                            <img
+                              src={posterUrl}
                               alt={movie.Title}
-                              className="movie-thumbnail-image"
                               loading="lazy"
                               onError={(e) => {
                                 e.target.style.display = 'none'
-                                const placeholder = e.target.nextElementSibling
-                                if (placeholder) {
-                                  placeholder.style.display = 'flex'
-                                }
+                                const ph = e.target.nextElementSibling
+                                if (ph) ph.style.display = 'flex'
                               }}
                             />
                           ) : null}
-                          <div 
-                            className="movie-thumbnail-placeholder"
+                          <div
+                            className="dr-poster-fallback"
                             style={{ display: posterUrl ? 'none' : 'flex' }}
                           >
-                            <span className="movie-thumbnail-initials">
-                              {movie.Title?.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'MV'}
-                            </span>
+                            {movie.Title?.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'MV'}
                           </div>
-                          <div className="movie-thumbnail-rating" style={{ backgroundColor: getRatingColor(movieRating) }}>
+                          <span
+                            className="dr-poster-badge"
+                            style={{ '--badge-color': getBadgeColor(movieRating) }}
+                          >
                             {movieRating}
-                          </div>
-                          {isHovered && (
-                            <div className="movie-thumbnail-tooltip">
-                              <div className="tooltip-title">{movie.Title}</div>
-                              <div className="tooltip-rating">Rating: {movieRating}/10</div>
-                              <div className="tooltip-year">{movie.Year || 'N/A'}</div>
+                          </span>
+                          {isHov && (
+                            <div className="dr-poster-tip">
+                              <strong>{movie.Title}</strong>
+                              <span>{movieRating}/10 · {movie.Year || '—'}</span>
                             </div>
                           )}
                         </div>
                       )
                     })}
-                    {director.movies.length > 8 && (
-                      <div className="director-movie-more">
-                        +{director.movies.length - 8} more
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -376,11 +340,11 @@ function DirectorRankings({ movies }) {
       </div>
 
       {directorStats.length > directorsPerPage && (
-        <div className="director-pagination">
+        <div className="dr-pagination">
           {pageRanges.map(({ page, label }) => (
             <button
               key={page}
-              className={`director-pagination-button ${page === currentPage ? 'active' : ''}`}
+              className={`dr-page-btn ${page === currentPage ? 'active' : ''}`}
               onClick={() => handlePageChange(page)}
             >
               {label}

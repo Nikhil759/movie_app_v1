@@ -1,22 +1,15 @@
 .movie-card {
   position: relative;
-  cursor: pointer;
-  transition: transform 0.3s ease;
   border-radius: 4px;
   overflow: hidden;
-  background: #1a1a1a;
-}
-
-.movie-card:hover {
-  transform: scale(1.05);
-  z-index: 10;
+  cursor: pointer;
 }
 
 .movie-poster {
   position: relative;
   width: 100%;
   padding-top: 150%;
-  background: #2a2a2a;
+  background: var(--bg-elevated);
   overflow: hidden;
 }
 
@@ -27,13 +20,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
 }
 
-.movie-card:hover .movie-poster img {
-  transform: scale(1.1);
-}
-
+/* ===== Loading / Placeholder ===== */
 .poster-loading {
   position: absolute;
   top: 0;
@@ -43,14 +32,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  background: var(--bg-elevated);
 }
 
 .loading-spinner-small {
-  width: 30px;
-  height: 30px;
-  border: 3px solid rgba(255, 255, 255, 0.1);
-  border-top-color: #e50914;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -69,24 +58,23 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  background: var(--bg-elevated);
   padding: 20px;
   text-align: center;
 }
 
 .poster-initials {
-  font-size: 48px;
-  font-weight: 700;
-  color: #e50914;
-  margin-bottom: 10px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 .poster-title {
-  font-size: 12px;
-  color: #fff;
+  font-size: 11px;
+  color: var(--text-muted);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.3;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -95,206 +83,111 @@
   -webkit-box-orient: vertical;
 }
 
+/* ===== Rating Badge ===== */
 .rating-badge {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 40px;
-  height: 40px;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 16px;
-  color: #000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  color: #fff;
+  background: var(--badge-color);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.5);
+  z-index: 5;
 }
 
-.movie-info {
-  padding: 12px;
-  transition: all 0.3s ease;
-  max-height: 200px;
-  overflow: hidden;
-  position: relative;
-}
-
-.movie-info.expanded {
-  max-height: 500px;
-  background: rgba(0, 0, 0, 0.9);
+/* ===== Hover Overlay ===== */
+.card-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 20;
-  border-radius: 4px 4px 0 0;
-}
-
-.movie-title {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: #fff;
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.movie-info.expanded .movie-title {
-  -webkit-line-clamp: 3;
-  font-size: 16px;
-  margin-bottom: 10px;
-}
-
-.movie-meta {
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
   display: flex;
-  gap: 8px;
-  font-size: 11px;
-  color: #808080;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.movie-details {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+.card-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.rating-info {
+.overlay-content {
+  padding: 16px 12px;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
 }
 
-.your-rating,
-.imdb-rating {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.rating-label {
-  font-size: 12px;
-  color: #808080;
-}
-
-.rating-value {
+.overlay-director {
   font-size: 14px;
-  font-weight: 600;
-}
-
-.movie-genres {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.genre-tag {
-  padding: 4px 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
-  font-size: 10px;
-  color: #fff;
-}
-
-.movie-directors {
-  margin-bottom: 8px;
-  font-size: 12px;
-}
-
-.directors-label {
-  color: #808080;
-  margin-right: 6px;
-}
-
-.directors-value {
-  color: #fff;
-}
-
-.date-rated {
-  font-size: 11px;
-  color: #808080;
-  font-style: italic;
-  margin-bottom: 12px;
-}
-
-.imdb-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: rgba(243, 206, 19, 0.15);
-  border: 1px solid rgba(243, 206, 19, 0.3);
-  border-radius: 4px;
-  color: #F3CE13;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  margin-top: 8px;
-  width: 100%;
-  justify-content: center;
-}
-
-.imdb-button:hover {
-  background: rgba(243, 206, 19, 0.25);
-  border-color: rgba(243, 206, 19, 0.5);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(243, 206, 19, 0.2);
-}
-
-.imdb-button:active {
-  transform: translateY(0);
-}
-
-.imdb-icon {
-  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #F3CE13;
+  color: #fff;
+  margin: 0;
+  line-height: 1.3;
 }
 
-.imdb-text {
+.overlay-date {
   font-size: 11px;
-  color: #F3CE13;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
 }
 
-.imdb-button-mini {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  width: auto;
-  padding: 5px 8px;
-  margin-top: 0;
-  background: rgba(243, 206, 19, 0.2);
-  border: 1px solid rgba(243, 206, 19, 0.4);
-  opacity: 0.85;
+.overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.overlay-imdb-badge {
   font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #000;
+  background: #F3CE13;
+  padding: 2px 6px;
+  border-radius: 3px;
+  line-height: 1;
 }
 
-.imdb-button-mini:hover {
-  opacity: 1;
-  background: rgba(243, 206, 19, 0.3);
-  border-color: rgba(243, 206, 19, 0.6);
+.overlay-imdb-btn {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #E8000D;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  line-height: 1;
 }
 
-.imdb-button-mini .imdb-text {
-  display: none;
+.overlay-imdb-btn:hover {
+  background: #c5000b;
 }
 
 @media (max-width: 768px) {
-  .movie-card:hover {
-    transform: scale(1.02);
+  .rating-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+    top: 6px;
+    right: 6px;
   }
-  
-  .movie-info.expanded {
-    position: relative;
-    max-height: none;
+
+  .overlay-content {
+    padding: 10px 8px;
   }
 }
-
