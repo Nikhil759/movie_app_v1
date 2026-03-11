@@ -1,0 +1,151 @@
+/* ── Taste Portrait ──────────────────────────────────────────────────────────── */
+
+.taste-portrait {
+  margin: 0 48px 4px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 2px solid #e50914;
+  border-radius: 0 0 16px 16px;
+}
+
+.taste-portrait-inner {
+  padding: 32px 40px 36px;
+  position: relative;
+}
+
+/* ── Header row ──────────────────────────────────────────────────────────────── */
+
+.taste-portrait-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.taste-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #e50914;
+  font-weight: 700;
+}
+
+.taste-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.05em;
+}
+
+/* ── Decorative quote mark ───────────────────────────────────────────────────── */
+
+.taste-quote-mark {
+  position: absolute;
+  top: 24px;
+  right: 40px;
+  font-size: 120px;
+  line-height: 1;
+  color: rgba(229, 9, 20, 0.08);
+  font-family: Georgia, serif;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Paragraph text ──────────────────────────────────────────────────────────── */
+
+.taste-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  max-width: 880px;
+}
+
+.taste-paragraph {
+  font-size: 17px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+  margin: 0;
+}
+
+/* ── Loading skeleton ────────────────────────────────────────────────────────── */
+
+.taste-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 880px;
+}
+
+.taste-skeleton-line {
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: taste-shimmer 1.8s ease infinite;
+  width: 100%;
+}
+
+.taste-skeleton-line--95 { width: 95%; }
+.taste-skeleton-line--90 { width: 90%; }
+.taste-skeleton-line--85 { width: 85%; }
+.taste-skeleton-line--80 { width: 80%; }
+.taste-skeleton-line--75 { width: 75%; }
+.taste-skeleton-line--70 { width: 70%; }
+.taste-skeleton-line--50 { width: 50%; }
+
+@keyframes taste-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .taste-portrait {
+    margin: 0 24px 4px;
+  }
+
+  .taste-portrait-inner {
+    padding: 24px 26px 28px;
+  }
+
+  .taste-paragraph {
+    font-size: 16px;
+  }
+
+  .taste-quote-mark {
+    font-size: 80px;
+    top: 18px;
+    right: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .taste-portrait {
+    margin: 0 16px 4px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .taste-portrait-inner {
+    padding: 20px 18px 22px;
+  }
+
+  .taste-paragraph {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .taste-quote-mark {
+    display: none;
+  }
+}

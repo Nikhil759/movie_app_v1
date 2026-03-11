@@ -4,8 +4,14 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    // Serve index.html for all unmatched routes so React Router handles them
-    historyApiFallback: true
+    historyApiFallback: true,
+    // Proxy /api to the local Express server during development
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true
+      }
+    }
   },
   preview: {
     historyApiFallback: true

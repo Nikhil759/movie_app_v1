@@ -1,0 +1,214 @@
+/* ── Section wrapper ─────────────────────────────────────────────────────────── */
+
+.cinema-insights {
+  margin: 0 48px 4px;
+  padding: 28px 0 8px;
+}
+
+.cinema-insights-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cinema-insights-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #e50914;
+  font-weight: 700;
+}
+
+.cinema-insights-badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Grid ────────────────────────────────────────────────────────────────────── */
+
+.cinema-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── Individual card ─────────────────────────────────────────────────────────── */
+
+.insight-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.insight-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Card top row ────────────────────────────────────────────────────────────── */
+
+.insight-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.insight-emoji {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.insight-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+/* ── Fact text ───────────────────────────────────────────────────────────────── */
+
+.insight-fact {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+/* ── Film pills ──────────────────────────────────────────────────────────────── */
+
+.insight-films {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.insight-film-pill {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.25);
+  color: rgba(255, 160, 160, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+/* ── Commentary (Claude one-liner) ──────────────────────────────────────────── */
+
+.insight-commentary {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.38);
+  font-style: italic;
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  line-height: 1.6;
+}
+
+/* ── Skeleton ────────────────────────────────────────────────────────────────── */
+
+.insight-card--skeleton {
+  pointer-events: none;
+}
+
+.insight-skeleton-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.insight-skel {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: ci-shimmer 1.8s ease infinite;
+}
+
+.insight-skel--circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.insight-skel--label {
+  height: 14px;
+  width: 110px;
+  border-radius: 6px;
+}
+
+.insight-skel--line {
+  height: 12px;
+  width: 100%;
+}
+
+.insight-skel--90 { width: 90%; }
+.insight-skel--70 { width: 70%; }
+.insight-skel--55 { width: 55%; }
+
+.insight-skel--pills {
+  display: flex;
+  gap: 6px;
+  background: none;
+  animation: none;
+}
+
+.insight-skel--pill {
+  height: 22px;
+  width: 80px;
+  border-radius: 999px;
+}
+
+.insight-skel--pill-sm {
+  width: 60px;
+}
+
+@keyframes ci-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .cinema-insights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cinema-insights {
+    margin: 0 24px 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cinema-insights {
+    margin: 0 16px 4px;
+  }
+
+  .cinema-insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-card {
+    padding: 18px 16px;
+  }
+}

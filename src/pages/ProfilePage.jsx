@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import '../App.css'
 import Header from '../components/Header'
 import DashboardView from '../components/DashboardView'
+import CinemaInsights from '../components/CinemaInsights'
 import { useAuth } from '../hooks/useAuth'
 import { getProfileByUsername } from '../services/userProfile'
 
@@ -81,6 +82,16 @@ function ProfilePage() {
     )
   }
 
+  // Parse cached insights from taste_summary (v3 JSON format)
+  const cachedInsights = (() => {
+    if (!profile.taste_summary) return null
+    try {
+      const parsed = JSON.parse(profile.taste_summary)
+      if (parsed.v === 3 && Array.isArray(parsed.insights)) return parsed.insights
+    } catch { /* old text format */ }
+    return null
+  })()
+
   /* ── Public profile ── */
   return (
     <div className="app">
@@ -94,6 +105,13 @@ function ProfilePage() {
         signInWithGoogle={signInWithGoogle}
         signOut={signOut}
       />
+      {/* For the owner viewing their own profile, allow live generation */}
+      {isOwner
+        ? <CinemaInsights movies={movies} userId={user.id} />
+        : cachedInsights
+          ? <CinemaInsights initialInsights={cachedInsights} />
+          : null
+      }
       <DashboardView movies={movies} />
     </div>
   )

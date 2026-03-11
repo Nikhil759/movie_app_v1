@@ -60,16 +60,29 @@ export async function createProfile(userId, username, movies) {
 }
 
 /**
- * Update only the movies column on an existing profile row.
+ * Update movies on an existing profile row.
+ * Clears taste_summary so it gets regenerated from the new data.
  */
 export async function updateMovies(userId, movies) {
   const { data, error } = await supabase
     .from('user_profiles')
-    .update({ movies, updated_at: new Date().toISOString() })
+    .update({ movies, taste_summary: null, updated_at: new Date().toISOString() })
     .eq('user_id', userId)
     .select()
     .single()
 
   if (error) throw error
   return data
+}
+
+/**
+ * Persist a generated taste summary back to the profile cache.
+ */
+export async function saveTasteSummary(userId, summary) {
+  const { error } = await supabase
+    .from('user_profiles')
+    .update({ taste_summary: summary })
+    .eq('user_id', userId)
+
+  if (error) throw error
 }
