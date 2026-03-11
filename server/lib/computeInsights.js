@@ -156,28 +156,24 @@ export function computeInsights(movies) {
     })
   }
 
-  // ── 5. "You vs the crowd" — your rating vs IMDb avg ───────────────────────
-  const withImdb = rated.filter(m => (m['IMDb Rating'] || 0) > 0)
-  if (withImdb.length >= 10) {
-    const avgDiff = withImdb.reduce((s, m) => s + (m['Your Rating'] - m['IMDb Rating']), 0) / withImdb.length
+  // ── 5. "Hidden gem hunter" — highly rated films with low IMDb vote counts ─
+  const VOTE_THRESHOLD = 50000
+  const gems = rated
+    .filter(m => m['Your Rating'] >= 9 && (m['Num Votes'] || 0) > 0 && m['Num Votes'] < VOTE_THRESHOLD)
+    .sort((a, b) => b['Your Rating'] - a['Your Rating'] || (a['Num Votes'] || 0) - (b['Num Votes'] || 0))
 
-    // Most contrarian picks (largest gap, in the direction of avgDiff)
-    const contrarian = [...withImdb]
-      .filter(m => Math.sign(m['Your Rating'] - m['IMDb Rating']) === Math.sign(avgDiff))
-      .sort((a, b) => Math.abs(b['Your Rating'] - b['IMDb Rating']) - Math.abs(a['Your Rating'] - a['IMDb Rating']))
-      .slice(0, 3)
-
-    const label = avgDiff < -0.4 ? 'Tough crowd' : avgDiff > 0.4 ? 'Generous viewer' : 'In sync with the crowd'
-    const direction = avgDiff < -0.4 ? 'lower' : avgDiff > 0.4 ? 'higher' : 'in line'
-    const films = contrarian.map(m => `${m.Title} (you: ${m['Your Rating']}, IMDb: ${m['IMDb Rating']})`)
+  if (gems.length >= 2) {
+    const films = gems.slice(0, 3).map(m =>
+      `${m.Title} (${(m['Num Votes'] / 1000).toFixed(0)}K votes)`
+    )
 
     insights.push({
-      id: 'vs-imdb',
-      emoji: '⚡',
-      label,
-      fact: `You rate films ${Math.abs(avgDiff).toFixed(1)} points ${direction} than IMDb's average across your entire watchlist.`,
+      id: 'hidden-gems',
+      emoji: '💎',
+      label: 'Hidden gem hunter',
+      fact: `${gems.length} of your 9+ rated films have fewer than 50K votes on IMDb — you find the ones most people walk past.`,
       films,
-      rawData: { avgDiff: avgDiff.toFixed(2), direction, contrarianTitles: contrarian.map(m => m.Title) }
+      rawData: { gemCount: gems.length, titles: gems.slice(0, 3).map(m => m.Title) }
     })
   }
 

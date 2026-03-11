@@ -440,44 +440,145 @@
 
 @media (max-width: 768px) {
   .director-rankings {
-    padding: 30px 20px;
+    padding: 20px 12px;
   }
-  
+
+  .rankings-header {
+    margin-bottom: 20px;
+  }
+
   .rankings-header h2 {
-    font-size: 28px;
+    font-size: 24px;
   }
-  
+
+  .rankings-subtitle {
+    font-size: 13px;
+  }
+
+  /* ── Each card ── */
   .director-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 16px;
+    gap: 12px;
+    padding: 14px 12px;
   }
-  
+
+  .director-item:hover {
+    transform: none;
+  }
+
+  /* ── Top row: rank + avatar + name/meta + score ── */
+  .director-item-top {
+    gap: 10px;
+    align-items: center;
+  }
+
   .director-rank {
-    min-width: auto;
+    min-width: 36px;
+    flex-shrink: 0;
   }
-  
+
+  .rank-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
   .director-image-container {
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
   }
-  
+
   .director-initials {
-    font-size: 18px;
+    font-size: 16px;
   }
-  
-  .director-rating {
-    width: 100%;
-    align-items: flex-start;
+
+  .director-info {
+    flex: 1;
+    min-width: 0;
   }
-  
+
   .director-name {
-    font-size: 18px;
+    font-size: 15px;
+    margin-bottom: 4px;
+    white-space: normal;
+    word-break: break-word;
   }
-  
+
+  .director-meta {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  /* Hide verbose meta on mobile to save space */
+  .actor-characters {
+    display: none;
+  }
+
+  /* ── Score block — compact, right-aligned ── */
+  .director-rating {
+    min-width: 70px;
+    align-items: flex-end;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
   .rating-value-large {
-    font-size: 28px;
+    font-size: 22px;
+  }
+
+  .rating-label-small {
+    font-size: 11px;
+  }
+
+  .rating-bar-container {
+    width: 60px;
+  }
+
+  .rating-meta {
+    gap: 4px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .rating-chip {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  /* ── Movie thumbnails — horizontal scroll strip ── */
+  .director-movies-section {
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+
+  .director-movies-grid {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .director-movies-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .director-movie-thumbnail {
+    width: 56px;
+    height: 84px;
+    flex-shrink: 0;
+  }
+
+  .director-movie-more {
+    width: 56px;
+    height: 84px;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Disable hover tooltip on mobile (no hover state) */
+  .movie-thumbnail-tooltip {
+    display: none;
   }
 }

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Papa from 'papaparse'
 import './App.css'
 import Header from './components/Header'
-import CsvUpload from './components/CsvUpload'
+import Navbar from './components/Navbar'
 import DashboardView from './components/DashboardView'
 import CinemaInsights from './components/CinemaInsights'
 import LandingPage from './components/LandingPage'
@@ -199,13 +199,15 @@ function App() {
   if (showLanding) {
     return (
       <>
-        <LandingPage
-          onUpload={handleFileUpload}
-          onViewDemo={handleViewDemo}
+        <Navbar
           user={user}
           authLoading={authLoading}
           signInWithGoogle={signInWithGoogle}
           signOut={signOut}
+        />
+        <LandingPage
+          onUpload={handleFileUpload}
+          onViewDemo={handleViewDemo}
         />
         {showUsernameModal && (
           <UsernameModal
@@ -227,16 +229,20 @@ function App() {
           saving={modalSaving}
         />
       )}
-      <Header
-        stats={stats}
-        movies={movies}
+      <Navbar
         user={user}
         authLoading={authLoading}
         signInWithGoogle={signInWithGoogle}
         signOut={signOut}
+        csvName={userCsvName}
+        onUpload={handleFileUpload}
+        onClear={handleClearCsv}
+      />
+      <Header
+        stats={stats}
+        movies={movies}
       />
       <CinemaInsights movies={movies} userId={user?.id} />
-      <CsvUpload csvName={userCsvName} onUpload={handleFileUpload} onClear={handleClearCsv} />
       <DashboardView movies={movies} />
     </div>
   )

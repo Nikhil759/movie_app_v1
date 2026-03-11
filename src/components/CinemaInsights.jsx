@@ -60,6 +60,7 @@ function CinemaInsights({ movies, userId, initialInsights }) {
         )}
       </div>
 
+      <p className="swipe-hint">Swipe for more →</p>
       <div className="cinema-insights-grid">
         {loading
           ? Array.from({ length: 4 }).map((_, i) => <SkeletonCard key={i} />)

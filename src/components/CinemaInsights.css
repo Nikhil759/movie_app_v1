@@ -201,11 +201,51 @@
 
 @media (max-width: 600px) {
   .cinema-insights {
-    margin: 0 16px 4px;
+    margin: 0 0 4px;
+    padding: 20px 0 8px;
+  }
+
+  .cinema-insights-header {
+    padding: 0 16px;
+    margin-bottom: 14px;
+  }
+
+  .cinema-insights .swipe-hint {
+    padding: 0 16px;
   }
 
   .cinema-insights-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 0 16px 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: relative;
+  }
+
+  .cinema-insights-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cinema-insights-grid::after {
+    content: '';
+    position: sticky;
+    right: 0;
+    top: 0;
+    flex-shrink: 0;
+    width: 40px;
+    min-height: 100%;
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+  }
+
+  .cinema-insights-grid > * {
+    min-width: 260px;
+    max-width: 300px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
   }
 
   .insight-card {

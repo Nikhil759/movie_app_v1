@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getProfile, saveTasteSummary } from '../services/userProfile'
 
-const CACHE_VERSION = 3 // bump when insight logic changes to force regeneration
+const CACHE_VERSION = 4 // bump when insight logic changes to force regeneration
 
 function readCache(raw) {
   if (!raw) return null

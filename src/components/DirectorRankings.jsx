@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState, useEffect, useRef } from 'react'
 import './DirectorRankings.css'
 import { getCachedDirectorImage, getCachedPoster } from '../services/tmdb'
 
@@ -184,8 +184,11 @@ function DirectorRankings({ movies }) {
     setCurrentPage(prev => Math.min(prev, totalPages))
   }, [totalPages])
 
+  const listRef = useRef(null)
+
   const handlePageChange = (page) => {
     setCurrentPage(page)
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const getRatingColor = (rating) => {
@@ -208,7 +211,7 @@ function DirectorRankings({ movies }) {
   }
 
   return (
-    <div className="director-rankings">
+    <div className="director-rankings" ref={listRef}>
       <div className="rankings-header">
         <div className="rankings-title-row">
           <h2>Director Rankings</h2>

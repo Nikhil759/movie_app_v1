@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import TabNavigation from './TabNavigation'
 import FilterBar from './FilterBar'
 import MovieCard from './MovieCard'
@@ -22,6 +22,7 @@ function DashboardView({ movies }) {
   const [activeTab, setActiveTab] = useState('movies')
   const [currentPage, setCurrentPage] = useState(1)
   const [filters, setFilters] = useState(INITIAL_FILTERS)
+  const listTopRef = useRef(null)
 
   // Re-apply filters whenever source movies change (new CSV) or filters change.
   // Also resets to page 1 both times.
@@ -84,19 +85,24 @@ function DashboardView({ movies }) {
   const indexOfFirst = indexOfLast - MOVIES_PER_PAGE
   const currentMovies = filteredMovies.slice(indexOfFirst, indexOfLast)
 
+  const scrollToList = () => {
+    listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const handlePageChange = (page) => {
     setCurrentPage(page)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToList()
   }
 
   const handleTabChange = (tab) => {
     setActiveTab(tab)
     setCurrentPage(1)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToList()
   }
 
   return (
     <>
+      <div ref={listTopRef} />
       <TabNavigation activeTab={activeTab} onTabChange={handleTabChange} />
 
       {activeTab === 'movies' ? (

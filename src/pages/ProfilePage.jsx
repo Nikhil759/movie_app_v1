@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import '../App.css'
+import Navbar from '../components/Navbar'
 import Header from '../components/Header'
 import DashboardView from '../components/DashboardView'
 import CinemaInsights from '../components/CinemaInsights'
@@ -95,15 +96,17 @@ function ProfilePage() {
   /* ── Public profile ── */
   return (
     <div className="app">
-      <Header
-        stats={stats}
-        movies={movies}
-        ownerName={profile.username}
-        shareUrl={isOwner ? window.location.href : null}
+      <Navbar
         user={user}
         authLoading={authLoading}
         signInWithGoogle={signInWithGoogle}
         signOut={signOut}
+        shareUrl={isOwner ? window.location.href : null}
+      />
+      <Header
+        stats={stats}
+        movies={movies}
+        ownerName={profile.username}
       />
       {/* For the owner viewing their own profile, allow live generation */}
       {isOwner

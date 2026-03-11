@@ -1,117 +1,3 @@
-/* ── Auth controls ───────────────────────────────────────────────────────────── */
-
-.header-auth {
-  position: absolute;
-  top: 20px;
-  right: 48px;
-  z-index: 10;
-}
-
-.auth-signin-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-  white-space: nowrap;
-}
-
-.auth-signin-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.auth-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.auth-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  flex-shrink: 0;
-}
-
-.auth-avatar--initials {
-  background: rgba(229, 9, 20, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-  text-transform: uppercase;
-}
-
-.auth-name {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.auth-signout-btn {
-  padding: 6px 12px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 12px;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
-  white-space: nowrap;
-}
-
-.auth-signout-btn:hover {
-  color: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.25);
-}
-
-.share-btn {
-  padding: 7px 14px;
-  background: rgba(229, 9, 20, 0.15);
-  border: 1px solid rgba(229, 9, 20, 0.4);
-  border-radius: 7px;
-  color: rgba(255, 100, 110, 0.9);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  white-space: nowrap;
-  font-family: inherit;
-}
-
-.share-btn:hover {
-  background: rgba(229, 9, 20, 0.25);
-  border-color: rgba(229, 9, 20, 0.65);
-  color: #ff6b75;
-}
-
-.share-btn--copied {
-  background: rgba(0, 200, 100, 0.15);
-  border-color: rgba(0, 200, 100, 0.4);
-  color: #00c864;
-}
-
-.share-btn--copied:hover {
-  background: rgba(0, 200, 100, 0.2);
-  border-color: rgba(0, 200, 100, 0.55);
-  color: #00e070;
-}
-
 /* ── Header layout ───────────────────────────────────────────────────────────── */
 
 .header {
@@ -363,23 +249,78 @@
 
 @media (max-width: 900px) {
   .header {
-    padding: 28px 24px 20px;
+    padding: 20px 16px 16px;
   }
 
-  .header-auth {
-    right: 24px;
-    top: 16px;
+  .hero-card.compact {
+    padding: 20px 16px;
+    gap: 16px;
   }
 
-  .auth-name {
-    display: none;
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text .subtitle {
+    font-size: 14px;
   }
 
   .stat-panel.compact {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: relative;
+  }
+
+  .stat-panel.compact::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stat-panel.compact::after {
+    content: '';
+    position: sticky;
+    right: 0;
+    top: 0;
+    flex-shrink: 0;
+    width: 40px;
+    min-height: 100%;
+    background: linear-gradient(to right, transparent, rgba(9, 9, 9, 0.85));
+    pointer-events: none;
+  }
+
+  .stat-panel.compact > * {
+    min-width: 200px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .stat-card.compact {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 32px;
   }
 
   .person-card {
-    flex-direction: column;
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .person-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .person-card h4 {
+    font-size: 15px;
+  }
+
+  .distribution-card.compact {
+    margin-top: 12px;
   }
 }

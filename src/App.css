@@ -121,12 +121,12 @@
 
 @media (max-width: 768px) {
   .main-content {
-    padding: 20px;
+    padding: 12px 10px;
   }
-  
+
   .movies-grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
   }
 }
 
