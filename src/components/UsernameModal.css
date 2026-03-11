@@ -1,0 +1,201 @@
+/* ── Overlay ─────────────────────────────────────────────────────────────────── */
+
+.um-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: um-fade-in 0.15s ease;
+}
+
+@keyframes um-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Box ─────────────────────────────────────────────────────────────────────── */
+
+.um-box {
+  width: 100%;
+  max-width: 440px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: um-slide-up 0.2s ease;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes um-slide-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+
+.um-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.um-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #e50914;
+  font-weight: 600;
+  margin: 0;
+}
+
+.um-box h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.um-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Form ────────────────────────────────────────────────────────────────────── */
+
+.um-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.um-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.um-input-row {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.um-input-row:focus-within {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.um-field.available .um-input-row { border-color: rgba(0, 200, 100, 0.5); }
+.um-field.taken    .um-input-row { border-color: rgba(229, 9, 20, 0.5); }
+.um-field.invalid  .um-input-row { border-color: rgba(255, 170, 0, 0.4); }
+
+.um-prefix {
+  padding: 0 0 0 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.um-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 12px 14px 12px 4px;
+  font-size: 14px;
+  color: #fff;
+  font-family: inherit;
+}
+
+.um-input-row input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.um-status-label {
+  font-size: 12px;
+  min-height: 16px;
+  padding-left: 2px;
+  transition: color 0.15s ease;
+}
+
+.um-field.available .um-status-label { color: #00c864; }
+.um-field.taken     .um-status-label { color: #e50914; }
+.um-field.invalid   .um-status-label { color: rgba(255, 170, 0, 0.8); }
+.um-field.checking  .um-status-label { color: rgba(255, 255, 255, 0.4); }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────────── */
+
+.um-save-btn {
+  width: 100%;
+  padding: 13px;
+  background: #e50914;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+  font-family: inherit;
+}
+
+.um-save-btn:hover:not(:disabled) {
+  background: #f40612;
+  transform: translateY(-1px);
+}
+
+.um-save-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.um-save-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.um-skip-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 0;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.15);
+  transition: color 0.15s ease;
+  font-family: inherit;
+}
+
+.um-skip-btn:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.um-skip-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .um-box {
+    padding: 28px 20px 22px;
+    border-radius: 16px;
+  }
+}

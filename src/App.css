@@ -61,6 +61,64 @@
   display: inline-block;
 }
 
+/* ── Profile error pages ─────────────────────────────────────────────────────── */
+
+.profile-error-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.profile-error-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 400px;
+}
+
+.profile-error-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #e50914;
+  font-weight: 700;
+}
+
+.profile-error-box h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 800;
+  color: #fff;
+}
+
+.profile-error-box p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+}
+
+.profile-error-box strong {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.profile-error-link {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.15);
+  transition: color 0.15s ease;
+}
+
+.profile-error-link:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
 @media (max-width: 768px) {
   .main-content {
     padding: 20px;

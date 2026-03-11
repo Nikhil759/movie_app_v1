@@ -1,33 +1,29 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Papa from 'papaparse'
 import './App.css'
-import MovieCard from './components/MovieCard'
-import FilterBar from './components/FilterBar'
 import Header from './components/Header'
-import Pagination from './components/Pagination'
-import TabNavigation from './components/TabNavigation'
-import DirectorRankings from './components/DirectorRankings'
-import ActorRankings from './components/ActorRankings'
 import CsvUpload from './components/CsvUpload'
+import DashboardView from './components/DashboardView'
 import LandingPage from './components/LandingPage'
+import UsernameModal from './components/UsernameModal'
+import { useAuth } from './hooks/useAuth'
+import { getProfile, createProfile, updateMovies } from './services/userProfile'
 
 function App() {
+  const { user, loading: authLoading, signInWithGoogle, signOut } = useAuth()
+
+  // Username modal state — shown when a logged-in user uploads for the first time
+  const [showUsernameModal, setShowUsernameModal] = useState(false)
+  const [pendingMovies, setPendingMovies] = useState(null)
+  const [modalSaving, setModalSaving] = useState(false)
+
+  // Track previous user id so we only run guest-migration on actual sign-in
+  const prevUserIdRef = useRef(null)
+
   const [movies, setMovies] = useState([])
-  const [filteredMovies, setFilteredMovies] = useState([])
   const [loading, setLoading] = useState(true)
   const [showLanding, setShowLanding] = useState(false)
-  const [activeTab, setActiveTab] = useState('movies')
   const [userCsvName, setUserCsvName] = useState(() => localStorage.getItem('userCsvName') || null)
-  const [currentPage, setCurrentPage] = useState(1)
-  const [moviesPerPage] = useState(24) // Number of movies per page (3 rows of 8)
-  const [filters, setFilters] = useState({
-    rating: 'all',
-    year: 'all',
-    genre: 'all',
-    type: 'all',
-    sortBy: 'date',
-    search: ''
-  })
 
   const normalizeMovie = (movie) => ({
     ...movie,
@@ -51,10 +47,66 @@ function App() {
 
   const applyDataset = useCallback((dataset) => {
     setMovies(dataset)
-    setFilteredMovies(dataset)
-    setCurrentPage(1)
     setLoading(false)
   }, [])
+
+  /**
+   * Try to persist movies to Supabase for a logged-in user.
+   * Opens the username modal if this is their first upload.
+   */
+  const persistMoviesForUser = useCallback(async (userId, dataset) => {
+    try {
+      const profile = await getProfile(userId)
+      if (profile) {
+        await updateMovies(userId, dataset)
+      } else {
+        setPendingMovies(dataset)
+        setShowUsernameModal(true)
+      }
+    } catch (err) {
+      console.error('[CineLog] Failed to save to Supabase:', err)
+    }
+  }, [])
+
+  /** Called when the user confirms a username in the modal. */
+  const handleUsernameSave = useCallback(async (username) => {
+    if (!user || !pendingMovies) return
+    setModalSaving(true)
+    try {
+      await createProfile(user.id, username, pendingMovies)
+      setShowUsernameModal(false)
+      setPendingMovies(null)
+      localStorage.removeItem('cinelog_guest_movies')
+    } catch (err) {
+      console.error('[CineLog] Failed to create profile:', err)
+    } finally {
+      setModalSaving(false)
+    }
+  }, [user, pendingMovies])
+
+  /**
+   * When a user signs in, migrate any un-persisted guest movies.
+   * Guards against re-running on token refreshes via prevUserIdRef.
+   */
+  useEffect(() => {
+    if (!user) { prevUserIdRef.current = null; return }
+    if (prevUserIdRef.current === user.id) return
+    prevUserIdRef.current = user.id
+
+    const guestMoviesRaw = localStorage.getItem('cinelog_guest_movies')
+    if (!guestMoviesRaw) return
+
+    const migrate = async () => {
+      try {
+        const dataset = JSON.parse(guestMoviesRaw)
+        localStorage.removeItem('cinelog_guest_movies')
+        await persistMoviesForUser(user.id, dataset)
+      } catch (err) {
+        console.error('[CineLog] Failed to migrate guest data:', err)
+      }
+    }
+    migrate()
+  }, [user, persistMoviesForUser])
 
   // On mount — load saved CSV or show landing page
   useEffect(() => {
@@ -65,7 +117,6 @@ function App() {
           const dataset = await parseCsvText(savedCsv)
           applyDataset(dataset)
         } else {
-          // No saved CSV — show landing page
           setShowLanding(true)
           setLoading(false)
         }
@@ -88,14 +139,19 @@ function App() {
       localStorage.setItem('userCsvName', file.name)
       setUserCsvName(file.name)
       applyDataset(dataset)
+
+      if (user) {
+        await persistMoviesForUser(user.id, dataset)
+      } else {
+        localStorage.setItem('cinelog_guest_movies', JSON.stringify(dataset))
+      }
     } catch (error) {
       console.error('Error parsing uploaded CSV:', error)
       setLoading(false)
       setShowLanding(true)
     }
-  }, [applyDataset])
+  }, [applyDataset, user, persistMoviesForUser])
 
-  // Load the built-in demo list (owner's ratings)
   const handleViewDemo = useCallback(async () => {
     try {
       setLoading(true)
@@ -103,7 +159,6 @@ function App() {
       const response = await fetch('/movie_ratings.csv')
       const csvText = await response.text()
       const dataset = await parseCsvText(csvText)
-      // Don't persist demo to localStorage — always ask on next visit
       setUserCsvName(null)
       applyDataset(dataset)
     } catch (error) {
@@ -113,119 +168,22 @@ function App() {
     }
   }, [applyDataset])
 
-  // Return to landing page (clears user data)
   const handleClearCsv = useCallback(() => {
     localStorage.removeItem('userCsvText')
     localStorage.removeItem('userCsvName')
+    localStorage.removeItem('cinelog_guest_movies')
     setUserCsvName(null)
     setMovies([])
-    setFilteredMovies([])
     setShowLanding(true)
   }, [])
 
-  useEffect(() => {
-    let filtered = [...movies]
-
-    // Search filter
-    if (filters.search) {
-      const searchLower = filters.search.toLowerCase()
-      filtered = filtered.filter(movie => 
-        movie.Title?.toLowerCase().includes(searchLower) ||
-        movie.Directors?.toLowerCase().includes(searchLower) ||
-        movie.Genres?.toLowerCase().includes(searchLower)
-      )
-    }
-
-    // Rating filter
-    if (filters.rating !== 'all') {
-      const ratingNum = parseInt(filters.rating)
-      filtered = filtered.filter(movie => movie['Your Rating'] === ratingNum)
-    }
-
-    // Year filter
-    if (filters.year !== 'all') {
-      filtered = filtered.filter(movie => movie.Year === parseInt(filters.year))
-    }
-
-    // Genre filter
-    if (filters.genre !== 'all') {
-      filtered = filtered.filter(movie => 
-        movie.Genres?.includes(filters.genre)
-      )
-    }
-
-    // Type filter
-    if (filters.type !== 'all') {
-      filtered = filtered.filter(movie => 
-        movie['Title Type']?.toLowerCase().includes(filters.type.toLowerCase())
-      )
-    }
-
-    // Sorting
-    filtered.sort((a, b) => {
-      switch (filters.sortBy) {
-        case 'rating':
-          return b['Your Rating'] - a['Your Rating']
-        case 'year':
-          return b.Year - a.Year
-        case 'imdb':
-          return b['IMDb Rating'] - a['IMDb Rating']
-        case 'title':
-          return (a.Title || '').localeCompare(b.Title || '')
-        case 'date':
-        default:
-          return new Date(b['Date Rated']) - new Date(a['Date Rated'])
-      }
-    })
-
-    setFilteredMovies(filtered)
-    // Reset to page 1 when filters change
-    setCurrentPage(1)
-  }, [movies, filters])
-
-  const getUniqueValues = (key) => {
-    const values = movies.map(m => m[key]).filter(Boolean)
-    if (key === 'Genres') {
-      const allGenres = values.flatMap(g => g.split(', '))
-      return [...new Set(allGenres)].sort()
-    }
-    return [...new Set(values)].sort((a, b) => {
-      if (typeof a === 'number') return b - a
-      return a.localeCompare(b)
-    })
-  }
-
-  const getRatingStats = () => {
-    const stats = {
-      total: movies.length,
-      byRating: {}
-    }
-    movies.forEach(movie => {
-      const rating = movie['Your Rating']
-      stats.byRating[rating] = (stats.byRating[rating] || 0) + 1
-    })
-    return stats
-  }
-
-  const stats = getRatingStats()
-
-  // Calculate pagination
-  const totalPages = Math.ceil(filteredMovies.length / moviesPerPage)
-  const indexOfLastMovie = currentPage * moviesPerPage
-  const indexOfFirstMovie = indexOfLastMovie - moviesPerPage
-  const currentMovies = filteredMovies.slice(indexOfFirstMovie, indexOfLastMovie)
-
-  const handlePageChange = (page) => {
-    setCurrentPage(page)
-    // Scroll to top of movies grid
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const handleTabChange = (tab) => {
-    setActiveTab(tab)
-    setCurrentPage(1)
-    // Scroll to top when switching tabs
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  const stats = {
+    total: movies.length,
+    byRating: movies.reduce((acc, m) => {
+      const r = m['Your Rating']
+      acc[r] = (acc[r] || 0) + 1
+      return acc
+    }, {})
   }
 
   if (loading) {
@@ -238,64 +196,46 @@ function App() {
   }
 
   if (showLanding) {
-    return <LandingPage onUpload={handleFileUpload} onViewDemo={handleViewDemo} />
+    return (
+      <>
+        <LandingPage
+          onUpload={handleFileUpload}
+          onViewDemo={handleViewDemo}
+          user={user}
+          authLoading={authLoading}
+          signInWithGoogle={signInWithGoogle}
+          signOut={signOut}
+        />
+        {showUsernameModal && (
+          <UsernameModal
+            onSave={handleUsernameSave}
+            onSkip={() => { setShowUsernameModal(false); setPendingMovies(null) }}
+            saving={modalSaving}
+          />
+        )}
+      </>
+    )
   }
 
   return (
     <div className="app">
-      <Header stats={stats} movies={movies} />
-      <CsvUpload csvName={userCsvName} onUpload={handleFileUpload} onClear={handleClearCsv} />
-      <TabNavigation activeTab={activeTab} onTabChange={handleTabChange} />
-      
-      {activeTab === 'movies' ? (
-        <>
-          <FilterBar 
-            filters={filters} 
-            setFilters={setFilters}
-            uniqueYears={getUniqueValues('Year')}
-            uniqueGenres={getUniqueValues('Genres')}
-            uniqueTypes={getUniqueValues('Title Type')}
-          />
-          <main className="main-content">
-            <div className="movies-grid">
-              {filteredMovies.length === 0 ? (
-                <div className="no-results">
-                  <h2>No movies found</h2>
-                  <p>Try adjusting your filters</p>
-                </div>
-              ) : (
-                currentMovies.map((movie, index) => (
-                  <MovieCard key={movie.Const || index} movie={movie} />
-                ))
-              )}
-            </div>
-            
-            {filteredMovies.length > 0 && (
-              <div className="pagination-info">
-                <span className="pagination-text">
-                  Showing {indexOfFirstMovie + 1}-{Math.min(indexOfLastMovie, filteredMovies.length)} of {filteredMovies.length} movies
-                </span>
-              </div>
-            )}
-            
-            {totalPages > 1 && (
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-              />
-            )}
-          </main>
-        </>
-      ) : activeTab === 'directors' ? (
-        <main className="main-content">
-          <DirectorRankings movies={movies} />
-        </main>
-      ) : (
-        <main className="main-content">
-          <ActorRankings movies={movies} />
-        </main>
+      {showUsernameModal && (
+        <UsernameModal
+          onSave={handleUsernameSave}
+          onSkip={() => { setShowUsernameModal(false); setPendingMovies(null) }}
+          saving={modalSaving}
+        />
       )}
+      <Header
+        stats={stats}
+        movies={movies}
+        user={user}
+        authLoading={authLoading}
+        signInWithGoogle={signInWithGoogle}
+        signOut={signOut}
+      />
+      <CsvUpload csvName={userCsvName} onUpload={handleFileUpload} onClear={handleClearCsv} />
+      <DashboardView movies={movies} />
     </div>
   )
 }
